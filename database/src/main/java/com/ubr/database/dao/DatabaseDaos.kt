@@ -25,7 +25,7 @@ interface BookDao {
     @Query("SELECT * FROM books WHERE last_opened_at IS NOT NULL ORDER BY last_opened_at DESC LIMIT :limit")
     fun observeRecentlyOpened(limit: Int = 20): Flow<List<BookEntity>>
 
-    @Query("SELECT * FROM books WHERE progress_percent > 0f AND is_finished = 0 ORDER BY last_opened_at DESC")
+    @Query("SELECT * FROM books WHERE progress_percent > 0.0 AND is_finished = 0 ORDER BY last_opened_at DESC")
     fun observeContinueReading(): Flow<List<BookEntity>>
 
     @Query("SELECT * FROM books WHERE is_favorite = 1 ORDER BY title COLLATE NOCASE ASC")
