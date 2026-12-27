@@ -14,7 +14,6 @@ import java.io.BufferedInputStream
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.FileInputStream
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.util.zip.ZipInputStream
@@ -228,14 +227,14 @@ class ArchiveReader @Inject constructor() {
                         var total = 0L
                         while (true) {
                             buffer.clear()
-                            val read = Archive.readData(archive, buffer)
-                            if (read <= 0L) break
-                            total += read
+                            Archive.readData(archive, buffer)
+                            val count = buffer.position()
+                            if (count <= 0) break
+                            total += count
                             require(total <= SafeFileGuard.MAX_ARCHIVE_ENTRY_BYTES) {
                                 "Превышен безопасный лимит размера файла в архиве"
                             }
                             buffer.flip()
-                            val count = read.toInt()
                             buffer.get(chunk, 0, count)
                             out.write(chunk, 0, count)
                         }
