@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Universal Book Reader</string>
+    <string name="nav_library">Библиотека</string>
+    <string name="nav_reading">Читаю</string>
+    <string name="nav_collections">Коллекции</string>
+    <string name="nav_statistics">Статистика</string>
+    <string name="nav_settings">Настройки</string>
+</resources>
