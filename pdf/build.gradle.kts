@@ -34,8 +34,6 @@ dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(project(":core"))
     implementation(project(":formats"))
-    implementation(libs.androidx.pdf.viewer.fragment)
-    implementation(libs.androidx.pdf.document.service)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
